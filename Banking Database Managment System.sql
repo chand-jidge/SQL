@@ -523,4 +523,56 @@ FROM Accounts
 GROUP BY AccountType
 HAVING SUM(Balance) > 25000;
 
+select LoanID, CustomarID, LoanAmmount, rank() over(
+order by LoanAmmount desc
+    ) as LoanRank
+from Loans;
+
+select LoanID, customarID, LoanAmmount,
+    dense_rank() over(
+        order by LoanAmmount desc
+    ) as DenseRank
+from Loans;
+
+select
+    LoanID,
+    CustomarID,
+    LoanAmmount,
+    row_number() over(
+        order by LoanAmmount desc
+    ) as RowNumber
+from Loans;
+
+select
+    LoanID,
+    CustomarID,
+    LoanAmmount,
+    row_number() over(
+      partition by CustomarID
+       order by LoanAmmount desc
+    ) as RowNum
+from Loans;
+
+select
+    LoanID, CustomarID,LoanAmmount,
+    SUM(LoanAmmount) over(
+       order by LoanAmmount desc
+    ) as RunningTotal
+from Loans;
+
+select
+    LoanID,
+    CustomarID,
+    LoanAmmount,
+    lag(LoanAmmount) over(
+      order by LoanAmmount desc
+    ) as PreviousLoanAmount
+from Loans;
+
+select
+    LoanID, CustomarID, LoanAmmount,
+    lead(LoanAmmount) over(
+       order by LoanAmmount desc
+    ) as NextLoanAmount
+from Loans;
 
