@@ -324,6 +324,106 @@ select *, sum(balance) over ( order by AccountID) from accounts;
 
 select *, max(amount) over() as max_amount from transactions limit 1;
 
+SELECT *
+FROM customars
+WHERE First_Name LIKE 'A%';
+
+SELECT *
+FROM customars
+WHERE Email LIKE '%gmail%';
+
+SELECT *
+FROM customars
+WHERE Last_Name LIKE '%kar';
+
+SELECT *
+FROM customars
+WHERE Email LIKE 'R%';
+
+SELECT *
+FROM customars
+WHERE Email like "%yahoo%";
+
+SELECT *
+FROM customars
+WHERE last_name like "p%";
+
+SELECT *
+FROM customars
+WHERE phone like "%99";
+
+SELECT *
+FROM Accounts
+WHERE AccountType IN ('Savings', 'Current');
+
+SELECT *
+FROM Transactions
+WHERE TransactionType IN ('Deposit', 'Withdrawal');
+
+SELECT *
+FROM customars
+WHERE CustomarID IN (101,102,105);
+
+select * from accounts where AccountType = "savings";
+
+select * from transactions where TransactionType in ('payment', 'Deposit');
+
+select * from customars where CustomarID in (103,104);
+
+select * from accounts where AccountID in (202,204);
+
+select * from customars
+order by Last_Name asc;
+
+select * from Accounts
+order by Balance desc;
+
+select * from Transactions
+order by TransactionDate desc;
+
+select * from customars
+order by First_Name asc;
+
+select * from accounts order by AccountType;
+select * from transactions order by Amount desc;
+select * from customars
+order by DateOfBirth asc;
+
+select * from Accounts
+order by Balance desc
+limit 5;
+
+select * from customars
+limit 3;
+
+SELECT * FROM Transactions
+LIMIT 5 OFFSET 3;
+
+-- Display top 3 transactions with highest amount
+-- Retrieve only 4 customer records
+-- Skip first 2 account records and display next 3 records
+-- Display top 5 latest transactions
+
+select * from transactions order by amount desc limit 3;
+select * from customars limit 4;
+select * from accounts limit 3 offset 2;
+select * from transactions order by TransactionDate desc limit 5;
+
+SELECT * FROM Accounts
+WHERE AccountType = 'Savings'
+ORDER BY Balance DESC;
+
+SELECT * FROM customars
+WHERE First_Name LIKE 'S%'
+LIMIT 5;
+
+SELECT * FROM Transactions
+WHERE TransactionType IN ('Deposit','Withdrawal')
+ORDER BY TransactionDate DESC;
+
+
+
+
 
 
 
