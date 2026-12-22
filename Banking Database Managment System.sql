@@ -421,10 +421,106 @@ SELECT * FROM Transactions
 WHERE TransactionType IN ('Deposit','Withdrawal')
 ORDER BY TransactionDate DESC;
 
+select * from customars;
 
+SELECT First_Name, UPPER(First_Name) AS UpperCaseName
+FROM customars;
 
+SELECT First_Name, LOWER(First_Name) AS LowerCaseName
+FROM customars;
 
+SELECT First_Name, LENGTH(First_Name) AS NameLength
+FROM customars;
 
+SELECT First_Name, LEFT(First_Name,3) AS Initials
+FROM customars;
 
+SELECT CONCAT(First_Name,' - ',Last_Name) AS FullName
+FROM customars;
+
+SELECT ROUND(1256.75) AS Rounded_Value;
+
+SELECT CEIL(1256.25) AS Ceiling_Value;
+
+SELECT FLOOR(1256.75) AS Floor_Value;
+
+SELECT ABS(-2500) AS Absolute_Value;
+
+SELECT MOD(25,4) AS Remainder;
+
+select * from customars;
+
+SELECT CURDATE(); 
+
+SELECT NOW();
+
+SELECT CustomarID, YEAR(DateOfBirth) AS BirthYear
+FROM customars;
+
+SELECT CustomarID, MONTH(DateOfBirth) AS BirthMonth
+FROM customars;
+
+SELECT CustomarID, DATEDIFF(CURDATE(),DateOfBirth) AS Days
+FROM customars;
+
+SELECT
+    First_Name,
+    DateOfBirth,
+    IF(YEAR(DateOfBirth) <= 1995,
+       'Adult',
+       'Young') AS Category
+FROM customars;
+
+SELECT
+    First_Name,
+    IFNULL(Phone, 'Not Available') AS PhoneNumber
+FROM customars;
+
+SELECT GREATEST(
+'2000-09-20',
+'1995-06-18',
+'1997-09-12',
+'1993-11-25'
+) AS LatestBirthDate;
+
+SELECT LEAST(
+'2000-09-20',
+'1995-06-18',
+'1997-09-12',
+'1993-11-25'
+) AS EarliestBirthDate;
+
+SELECT
+    First_Name,
+    NULLIF(First_Name,'Priya') AS Result
+FROM customars;
+
+SELECT SUM(Balance) as total_balance
+FROM Accounts;
+
+SELECT AVG(Balance) AS average_balance
+FROM Accounts;
+
+SELECT MAX(Balance) AS highest_balance
+FROM Accounts;
+
+SELECT MIN(Balance) AS lowest_balance
+FROM Accounts;
+
+SELECT COUNT(*) AS total_accounts
+FROM Accounts;
+
+SELECT 
+    AccountType,
+    SUM(Balance) AS TotalBalance
+FROM Accounts
+GROUP BY AccountType;
+
+SELECT 
+    AccountType,
+    SUM(Balance) AS TotalBalance
+FROM Accounts
+GROUP BY AccountType
+HAVING SUM(Balance) > 25000;
 
 
